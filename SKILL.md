@@ -1,114 +1,114 @@
 ---
 name: interview-prep
 description: >
-  根據職缺 JD（工作說明）幫應試者產生面試準備題庫與參考答案。
-  當使用者說「幫我準備面試」、「我要面試這個職位」、「幫我分析這個 JD」、
-  「給我面試考題」、「這個 job description 會考什麼」，或貼上任何職缺連結或文字時，
-  立刻使用此 Skill。若使用者同時提供履歷或個人背景，會啟用個人化深挖題，效果更好。
+  Generates a targeted interview question bank with suggested answers based on a job description (JD).
+  Use this skill whenever the user says things like "help me prepare for this interview", "I have an interview for this role",
+  "analyze this JD", "what questions will they ask", or pastes any job posting link or text.
+  If the user also provides a resume or personal background, personalized deep-dive questions are unlocked for even better preparation.
 ---
 
 # Interview Prep Skill
 
-根據 JD 與（選填）個人履歷，產出三大類面試題目與對應的參考答案，幫助應試者有系統地備試。
+Generate three categories of interview questions and suggested answers from a JD — and optionally a resume — to help candidates prepare systematically.
 
 ---
 
-## 輸入
+## Inputs
 
-| 輸入 | 必填 | 說明 |
-|------|------|------|
-| JD（職缺說明） | ✅ 必填 | 可以是 URL 或直接貼文字 |
-| 履歷 / 個人背景摘要 | 🔶 選填（強烈建議） | 有提供則啟用「個人經歷深挖題」，並讓參考答案個人化 |
+| Input | Required | Notes |
+|-------|----------|-------|
+| Job Description (JD) | ✅ Required | URL or plain text |
+| Resume / background summary | 🔶 Optional (strongly recommended) | Unlocks personalized deep-dive questions and tailored answer suggestions |
 
-若使用者提供 JD URL，先用 WebFetch 工具抓取頁面內容，再進行分析。
-若無法抓取，請要求使用者直接貼上 JD 文字。
-
----
-
-## 工作流程
-
-### Step 1：解析 JD
-
-仔細閱讀 JD，萃取以下資訊：
-- **職位名稱與層級**（工程師 / 資深 / 主管等）
-- **核心技術要求**（程式語言、框架、工具、平台）
-- **主要職責與工作內容**
-- **軟技能與行為面向**（溝通、協作、跨部門、ownership 等）
-- **產業 / 公司背景**（B2B / B2C、規模、業務模式）
-- **特別強調的關鍵字**（重複出現的詞彙代表面試官特別重視）
-
-### Step 2：解析履歷（若有提供）
-
-- 找出與 JD 高度相關的技術與經歷
-- 找出 JD 有要求但履歷沒有充分說明的項目（潛在追問點）
-- 找出履歷中可能引發面試官好奇的亮點（值得主動展開的地方）
-
-### Step 3：產出三大題庫
-
-依序產出下列三個區塊，每題包含：
-1. **題目**
-2. **為什麼會被問到**（對應 JD 哪個要求）
-3. **建議回答方向**（關鍵要素、結構提示、注意事項）
+If the user provides a JD URL, use the WebFetch tool to retrieve the page content before analyzing.
+If the page cannot be fetched, ask the user to paste the JD text directly.
 
 ---
 
-## 輸出格式
+## Workflow
 
-用繁體中文輸出。結構如下：
+### Step 1: Parse the JD
 
----
+Read the JD carefully and extract:
+- **Role title and seniority level** (engineer / senior / lead / manager, etc.)
+- **Core technical requirements** (languages, frameworks, tools, platforms)
+- **Primary responsibilities and scope of work**
+- **Soft skills and behavioral signals** (communication, collaboration, ownership, cross-functional work, etc.)
+- **Industry / company context** (B2B / B2C, company size, business model)
+- **Repeated or emphasized keywords** — these signal what the interviewer cares about most
 
-# 面試準備題庫：[職位名稱]
+### Step 2: Parse the Resume (if provided)
 
-## 📋 JD 分析摘要
-（2–4 句，點出這個職位最重視的 2–3 個面向）
+- Identify experience and skills that strongly align with the JD
+- Identify gaps — things the JD requires that the resume doesn't clearly address (likely probe points)
+- Identify standout highlights that may spark interviewer curiosity (worth bringing up proactively)
 
----
+### Step 3: Generate Three Question Banks
 
-## 一、JD 針對性考題
-> 根據 JD 的技術要求與職責萃取，這是最可能出現的高命中率考題。
-
-每題格式：
-
-**Q1：[題目]**
-- 📌 為什麼會被問：[對應 JD 哪個要求]
-- 💡 建議回答方向：[結構提示，3–5 點]
-
-（產出 6–10 題，涵蓋技術題與情境題）
-
----
-
-## 二、通用行為題
-> 不限職位、大多數面試都會出現的題型，需要提前組織自己的答案。
-
-從 `references/general-questions.md` 選出最相關的 6–8 題，依同樣格式輸出。
-根據 JD 的職位層級與公司文化，調整建議回答方向的側重點。
+Produce the following three sections in order. Each question should include:
+1. **The question**
+2. **Why it will be asked** (which JD requirement it maps to)
+3. **Suggested answer approach** (key points, structure, things to watch out for)
 
 ---
 
-## 三、個人經歷深挖題 ⚡（需提供履歷才啟用）
+## Output Format
 
-若使用者有提供履歷：
-> 根據你的履歷，面試官可能會深入追問以下項目。
-
-針對每個亮點或可能的弱點，產出 2–3 個追問題，格式同上。
-特別標示：
-- 🔥 **高風險追問**：履歷有寫但說明不夠清楚的地方
-- ⭐ **亮點延伸**：值得主動帶出的經歷
-
-若使用者沒有提供履歷，在此區塊說明：
-> 💡 若你提供履歷或個人背景摘要，我可以幫你生成針對你實際經歷的深挖題，並讓參考答案直接套用你的案例。
+Use the following structure:
 
 ---
 
-## 備試小建議
-（3–5 條針對這個職位的具體備試建議，例如：要準備哪類作品集、需要複習哪些概念等）
+# Interview Prep: [Role Title]
+
+## 📋 JD Summary
+(2–4 sentences highlighting the 2–3 things this role values most)
 
 ---
 
-## 輸出語言與風格
+## Part 1: JD-Targeted Questions
+> High-probability questions extracted directly from the job requirements and responsibilities.
 
-- 全程繁體中文
-- 題目直接、具體，不要太過籠統（例如：不要只寫「介紹你的技術背景」）
-- 建議回答方向要實用，給關鍵字和結構，不要只寫「展現你的能力」這種廢話
-- 技術題若 JD 有具體技術棧，盡量產出與該技術棧直接相關的題目
+Format for each question:
+
+**Q1: [Question]**
+- 📌 Why it's asked: [Which JD requirement this maps to]
+- 💡 Suggested approach: [Key points and structure, 3–5 bullet points]
+
+(Generate 6–10 questions covering both technical and situational angles)
+
+---
+
+## Part 2: Universal Behavioral Questions
+> Questions that appear in almost every interview regardless of role — prepare your answers in advance.
+
+Select the 6–8 most relevant questions from `references/general-questions.md` and format them the same way.
+Adjust the suggested approach based on the role's seniority level and company culture signals from the JD.
+
+---
+
+## Part 3: Personal Experience Deep-Dives ⚡ (requires resume)
+
+If the user provided a resume:
+> Based on your resume, here are the questions the interviewer is most likely to probe.
+
+For each highlight or potential gap, generate 2–3 follow-up questions in the same format.
+Label each as:
+- 🔥 **High-risk probe**: Something on the resume that isn't fully explained — the interviewer will likely dig in
+- ⭐ **Highlight to expand**: An impressive piece of experience worth bringing up proactively
+
+If the user did not provide a resume, include this note instead:
+> 💡 Share your resume or a brief background summary and I can generate questions tailored to your actual experience — with answer suggestions that use your own projects as examples.
+
+---
+
+## Prep Tips
+(3–5 specific, actionable tips for this particular role — e.g., what kind of portfolio to prepare, concepts to brush up on, research to do before the interview)
+
+---
+
+## Output Language and Style
+
+- Match the language the user is communicating in (English, Chinese, etc.)
+- Questions should be specific and direct — avoid vague prompts like "Tell me about your technical background"
+- Suggested approaches should be practical and structured — give concrete keywords and frameworks, not empty phrases like "demonstrate your ability"
+- For technical questions, tie them directly to the tech stack mentioned in the JD wherever possible
