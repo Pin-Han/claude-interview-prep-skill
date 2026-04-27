@@ -1,77 +1,79 @@
-# 🎯 Interview Prep Skill
+# 🎯 Interview Prep Skill for Claude
 
-一個 Claude Skill，讓 AI 根據職缺 JD 幫你產生面試考題與參考答案，有系統地備試。
+A Claude Skill that analyzes a job description (JD) and generates targeted interview questions with suggested answers — so you can walk into any interview prepared.
 
-## 功能
+## What It Does
 
-給 AI 一個 JD（工作說明），它會幫你產出：
+Give Claude a JD and it will produce:
 
-1. **JD 針對性考題** — 從職缺要求萃取高命中率考題，附對應的建議回答方向
-2. **通用行為題** — 離職原因、職涯規劃、衝突處理等經典題，附答題結構
-3. **個人經歷深挖題** ⚡ — 若你提供履歷，AI 會交叉比對 JD 與你的經歷，找出面試官最可能追問的點，並給出個人化的參考答案
+1. **JD-Targeted Questions** — High-probability questions extracted from the job requirements, each with a suggested answer framework
+2. **Universal Behavioral Questions** — Classic questions like "Why are you leaving?", career goals, conflict resolution, etc., with answer structure guidance
+3. **Personal Experience Deep-Dives** ⚡ — If you provide your resume, Claude cross-references it with the JD to surface questions the interviewer is most likely to probe, with personalized answer suggestions
 
-## 安裝
+## Installation
 
-### 方法一：直接下載 `.skill` 檔（建議）
+### Option 1: Manual install
 
-> 待 `.skill` 打包檔案產出後，可直接在 Claude 安裝。
+1. Clone or download this repo
+2. Place the `interview-prep/` folder in your Claude skills directory
+3. Restart Claude
 
-### 方法二：手動安裝
+## Usage
 
-1. Clone 或下載此 repo
-2. 將 `interview-prep/` 資料夾放到你的 Claude skills 目錄
-3. 重啟 Claude
-
-## 使用方式
-
-安裝後，直接跟 Claude 說：
+After installing, tell Claude:
 
 ```
-幫我準備這個職位的面試：[貼上 JD 連結或文字]
+Help me prepare for this interview: [paste JD link or text]
 ```
 
-若要啟用個人化深挖題，同時貼上你的履歷：
+To unlock personalized deep-dive questions, also include your resume:
 
 ```
-幫我準備面試，JD 如下：[JD 內容]
+Help me prepare for this interview.
 
-我的背景：[貼上履歷或簡短說明你的經歷、技術棧、主要專案]
+JD: [paste JD here]
+
+My background: [paste your resume or a short summary of your experience, tech stack, and key projects]
 ```
 
-## 輸入
+## Inputs
 
-| 輸入 | 必填 |
-|------|------|
-| JD 連結或文字 | ✅ 必填 |
-| 履歷 / 個人背景摘要 | 🔶 選填，有提供效果更好 |
+| Input | Required |
+|-------|----------|
+| JD link or text | ✅ Required |
+| Resume / background summary | 🔶 Optional — but strongly recommended for personalized questions |
 
-## 輸出範例
+## Sample Output
 
 ```
-# 面試準備題庫：Senior Backend Engineer @ Acme Corp
+# Interview Prep: Senior Backend Engineer @ Acme Corp
 
-## 📋 JD 分析摘要
-此職位重視分散式系統設計能力、Go 語言實務經驗，以及跨部門協作...
+## 📋 JD Summary
+This role prioritizes distributed systems design, hands-on Go experience,
+and strong cross-functional collaboration...
 
-## 一、JD 針對性考題
-Q1：請說明你設計過最複雜的分散式系統架構，遇到了哪些挑戰？
-- 📌 為什麼會被問：JD 明確要求 distributed systems 經驗
-- 💡 建議回答方向：說明系統規模、你的決策依據、trade-off...
+## Part 1: JD-Targeted Questions
+Q1: Walk me through the most complex distributed system you've designed.
+What were the biggest challenges?
+- 📌 Why it's asked: JD explicitly requires distributed systems experience
+- 💡 Suggested approach: Cover system scale, your decision rationale, trade-offs made...
 
-## 二、通用行為題
+## Part 2: Universal Behavioral Questions
 ...
 
-## 三、個人經歷深挖題 ⚡
-🔥 高風險追問：你履歷提到主導了 xxx 系統遷移，面試官很可能問...
+## Part 3: Personal Experience Deep-Dives ⚡
+🔥 High-risk probe: Your resume mentions leading a system migration —
+the interviewer will likely dig into...
+⭐ Highlight to expand: Your SDK work is unusual — consider bringing this up proactively...
 ```
 
-## 結構
+## Repository Structure
 
 ```
 interview-prep/
-├── SKILL.md              # Skill 主要指令
+├── SKILL.md                      # Skill instructions for Claude
 └── references/
-    └── general-questions.md  # 通用面試題庫
+    └── general-questions.md      # Curated library of universal interview questions
 ```
 
 ## License
