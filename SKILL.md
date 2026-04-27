@@ -21,7 +21,15 @@ Generate three categories of interview questions and suggested answers from a JD
 | Resume / background summary | 🔶 Optional (strongly recommended) | Unlocks personalized deep-dive questions and tailored answer suggestions |
 
 If the user provides a JD URL, use the WebFetch tool to retrieve the page content before analyzing.
-If the page cannot be fetched, ask the user to paste the JD text directly.
+If the page cannot be fetched (many job boards block automated crawlers), respond with:
+
+> ⚠️ I wasn't able to access that page directly — most job boards (LinkedIn, Indeed, Glassdoor, etc.) block automated requests.
+>
+> Two easy ways to get around this:
+> 1. **Claude for Chrome** — If you have the Claude Chrome extension, open the JD page in your browser and ask Claude from there. It can read the page directly without any copy-pasting.
+> 2. **Paste the text** — Copy the full JD from your browser and paste it here.
+
+Once you share the JD content by either method, I'll generate your interview prep right away.
 
 ---
 
@@ -49,6 +57,22 @@ Produce the following three sections in order. Each question should include:
 1. **The question**
 2. **Why it will be asked** (which JD requirement it maps to)
 3. **Suggested answer approach** (key points, structure, things to watch out for)
+
+### Step 4: Save the Analysis to File
+
+After generating the full output, save it as a Markdown file in a `jd_analysis/` folder under the current working directory.
+
+**File naming convention:**
+```
+jd_analysis/YYYY-MM-DD_[company-name]_[role-title].md
+```
+
+- Use today's date in `YYYY-MM-DD` format
+- Slugify the company name and role title (lowercase, spaces replaced with hyphens)
+- Example: `jd_analysis/2026-04-27_gofreight_junior-ai-agent-engineer.md`
+
+Create the `jd_analysis/` folder if it doesn't exist. After saving, tell the user:
+> ✅ Analysis saved to `jd_analysis/2026-04-27_[company]_[role].md`
 
 ---
 
